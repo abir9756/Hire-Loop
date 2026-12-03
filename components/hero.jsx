@@ -33,6 +33,7 @@ function Hero() {
           alt=""
           fill
           sizes="100vw"
+          loading="eager"
           className="object-cover object-[50%_28%]"
         />
       </div>

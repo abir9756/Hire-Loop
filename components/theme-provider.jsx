@@ -3,10 +3,7 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
-function ThemeProvider({
-  children,
-  ...props
-}: React.ComponentProps<typeof NextThemesProvider>) {
+function ThemeProvider({ children, ...props }) {
   return (
     <NextThemesProvider
       attribute="class"
@@ -21,7 +18,7 @@ function ThemeProvider({
   )
 }
 
-function isTypingTarget(target: EventTarget | null) {
+function isTypingTarget(target) {
   if (!(target instanceof HTMLElement)) {
     return false
   }
@@ -38,7 +35,7 @@ function ThemeHotkey() {
   const { resolvedTheme, setTheme } = useTheme()
 
   React.useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
+    function onKeyDown(event) {
       if (event.defaultPrevented || event.repeat) {
         return
       }
@@ -47,9 +44,7 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
-        return
-      }
+    
 
       if (isTypingTarget(event.target)) {
         return

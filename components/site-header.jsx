@@ -24,7 +24,7 @@ function SiteHeader() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
+    function onKeyDown(event) {
       if (event.key === "Escape") {
         setOpen(false)
       }
