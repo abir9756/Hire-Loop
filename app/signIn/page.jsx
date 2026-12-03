@@ -1,10 +1,11 @@
-
+'use client'
 import Link from "next/link"
 import { Lock, Mail } from "lucide-react"
 
 import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { authClient } from "@/lib/auth-client"
 
 
 
@@ -12,12 +13,26 @@ const fieldClass =
   "h-11 border-white/10 bg-white/[0.04] pl-10 text-white placeholder:text-white/30 focus-visible:border-brand/60 focus-visible:ring-brand/20"
 
 export default function SignInPage() {
+  const handleSignIn = async(e) =>{
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const user = Object.fromEntries(formData.entries());
+     
+  
+      const {data ,error} = await authClient.signIn.email({
+        email: user.email,
+        password: user.password,
+         callbackURL  :'/'  
+      });
+      console.log(data)
+      console.log(user)
+    }
   return (
     <AuthShell
       title="Welcome back"
       description="Sign in to continue your job search."
     >
-      <form className="space-y-4">
+      <form className="space-y-4" onSubmit={handleSignIn}>
         <div className="space-y-2">
           <label htmlFor="email" className="text-sm font-medium text-white/70">
             Email

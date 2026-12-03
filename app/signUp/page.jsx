@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Lock, Mail, User } from "lucide-react"
+import { Briefcase, Lock, Mail, ShieldCheck, User } from "lucide-react"
 
 import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
@@ -14,6 +14,12 @@ import { authClient } from "@/lib/auth-client"
 const fieldClass =
   "h-11 border-white/10 bg-white/[0.04] pl-10 text-white placeholder:text-white/30 focus-visible:border-brand/60 focus-visible:ring-brand/20"
 
+const roles = [
+  { value: "seeker", label: "Seeker", icon: User },
+  { value: "recruiter", label: "Recruiter", icon: Briefcase },
+  { value: "admin", label: "Admin", icon: ShieldCheck },
+]
+
 export  default function SignUpPage() {
   const handleSignUp = async(e) =>{
     e.preventDefault();
@@ -21,10 +27,12 @@ export  default function SignUpPage() {
     const user = Object.fromEntries(formData.entries());
    
 
-    const {data ,error} = await authClient.signUp.email({
+    const { data, error } = await authClient.signUp.email({
       name: user.name,
       email: user.email,
-      password: user.password
+      password: user.password,
+      role: user.role,
+      callbackURL: "/",
     });
     console.log(data)
     console.log(user)
@@ -54,6 +62,29 @@ export  default function SignUpPage() {
             />
           </div>
         </div>
+
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium text-white/70">
+            I am a
+          </legend>
+          <div className="grid grid-cols-3 gap-2">
+            {roles.map(({ value, label, icon: Icon }) => (
+              <label key={value} className="cursor-pointer">
+                <input
+                  type="radio"
+                  name="role"
+                  value={value}
+                  defaultChecked={value === "seeker"}
+                  className="peer sr-only"
+                />
+                <span className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2.5 text-xs font-medium text-white/55 transition-colors peer-checked:border-brand/60 peer-checked:bg-brand/15 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+                  <Icon aria-hidden className="size-4" />
+                  {label}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         <div className="space-y-2">
           <label htmlFor="email" className="text-sm font-medium text-white/70">
