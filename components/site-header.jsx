@@ -9,11 +9,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { authClient } from "@/lib/auth-client"
 
-const navigation = [
-  { label: "Browse Jobs", href: "/jobs" },
-  { label: "Company", href: "/company" },
-  { label: "Pricing", href: "/pricing" },
-]
+
 
 const primaryLink = buttonVariants({
   size: "lg",
@@ -24,7 +20,12 @@ const primaryLink = buttonVariants({
 function SiteHeader() {
   const [open, setOpen] = useState(false)
   const { data: session } = authClient.useSession()
-  console.log("user session", session)
+  const navigation = [
+  { label: "Browse Jobs", href: "/jobs" },
+  { label: "Company", href: "/company" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Dashboard", href: `/dashboard/${session?.user?.role || "seeker"}` },
+]
 
   useEffect(() => {
     function onKeyDown(event) {
