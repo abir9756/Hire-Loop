@@ -7,6 +7,7 @@ import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { authClient } from "@/lib/auth-client"
+import { useRouter } from 'next/navigation'
 
 
 
@@ -21,6 +22,9 @@ const roles = [
 ]
 
 export  default function SignUpPage() {
+
+  const router = useRouter()
+
   const handleSignUp = async(e) =>{
     e.preventDefault();
     const formData = new FormData(e.target);
@@ -34,6 +38,10 @@ export  default function SignUpPage() {
       role: user.role,
       callbackURL: "/",
     });
+    if(!error){
+      router.refresh()
+      router.push('/')
+    }
     console.log(data)
     console.log(user)
   }

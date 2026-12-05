@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { authClient } from "@/lib/auth-client"
 
 const navigation = [
   { label: "Browse Jobs", href: "/jobs" },
@@ -22,6 +23,8 @@ const primaryLink = buttonVariants({
 
 function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const { data: session } = authClient.useSession()
+  console.log("user session", session)
 
   useEffect(() => {
     function onKeyDown(event) {
@@ -45,6 +48,9 @@ function SiteHeader() {
       desktop.removeEventListener("change", onDesktopChange)
     }
   }, [])
+  const handleSignOut = async() =>{
+    await authClient.signOut()
+  }
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
@@ -79,16 +85,27 @@ function SiteHeader() {
 
           <span aria-hidden className="mx-2 h-6 w-px bg-white/10" />
 
-          <Link
-            href="/signIn"
-            className="px-2 text-sm font-medium text-brand transition-colors hover:text-brand/80"
-          >
-            Sign In
-          </Link>
-
-          <Link href="/signUp" className={cn(primaryLink, "ml-1")}>
-            Get Started
-          </Link>
+          {session?.user ? (
+            <>
+            <span>welcome,{session.user.name}</span>
+             <Button onClick={handleSignOut} className={cn(primaryLink, "ml-1")}>
+                Sign Out
+              </Button>
+              </>
+          ) : (
+            <>
+              {" "}
+              <Link
+                href="/signIn"
+                className="px-2 text-sm font-medium text-brand transition-colors hover:text-brand/80"
+              >
+                Sign In
+              </Link>
+              <Link href="/signUp" className={cn(primaryLink, "ml-1")}>
+                Get Started
+              </Link>
+            </>
+          )}
         </div>
 
         <Button
@@ -122,26 +139,36 @@ function SiteHeader() {
             ))}
           </nav>
 
-          <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-4">
-            <Link
-              href="/signIn"
-              onClick={() => setOpen(false)}
-              className={buttonVariants({
-                variant: "ghost",
-                className:
-                  "h-10 w-full text-brand hover:bg-white/5 hover:text-brand",
-              })}
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/signUp"
-              onClick={() => setOpen(false)}
-              className={cn(primaryLink, "w-full")}
-            >
-              Get Started
-            </Link>
-          </div>
+          {session?.user ? (
+             <>
+            <span>welcome,{session.user.name}</span>
+            
+             <Button onClick={handleSignOut} className={cn(primaryLink, "ml-1")}>
+                Sign Out
+              </Button>
+              </>
+          ) : (
+            <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-4">
+              <Link
+                href="/signIn"
+                onClick={() => setOpen(false)}
+                className={buttonVariants({
+                  variant: "ghost",
+                  className:
+                    "h-10 w-full text-brand hover:bg-white/5 hover:text-brand",
+                })}
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/signUp"
+                onClick={() => setOpen(false)}
+                className={cn(primaryLink, "w-full")}
+              >
+                Get Started
+              </Link>
+            </div>
+          )}
         </div>
       ) : null}
     </header>

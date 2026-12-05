@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
     >
       <body>
         <ThemeProvider>
-          <SiteHeader />
+          
           {children}
         </ThemeProvider>
       </body>
