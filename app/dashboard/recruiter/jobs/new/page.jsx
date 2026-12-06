@@ -73,6 +73,8 @@ export default function NewJobPage() {
         salaryFrequency: "per hour",
         responsibilities: "",
         requirements: "",
+        applicants:0,
+        status: "active",
     })
 
     // Generic setter for updating form fields
