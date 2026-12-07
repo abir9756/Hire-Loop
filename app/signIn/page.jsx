@@ -6,6 +6,7 @@ import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { authClient } from "@/lib/auth-client"
+import { useSearchParams } from "next/navigation"
 
 
 
@@ -13,6 +14,8 @@ const fieldClass =
   "h-11 border-white/10 bg-white/[0.04] pl-10 text-white placeholder:text-white/30 focus-visible:border-brand/60 focus-visible:ring-brand/20"
 
 export default function SignInPage() {
+  const searchParams = useSearchParams()
+  const redirect = searchParams.get("redirect") ?? "/"
   const handleSignIn = async(e) =>{
       e.preventDefault();
       const formData = new FormData(e.target);
@@ -22,7 +25,7 @@ export default function SignInPage() {
       const {data ,error} = await authClient.signIn.email({
         email: user.email,
         password: user.password,
-         callbackURL  :'/'  
+         callbackURL  : redirect
       });
       console.log(data)
       console.log(user)
